@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0b0f17;
+    color: #f1f5f9;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0f17;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
+
+/* POLA4D-BTCMT5 Compositor-Only Brand & UI Animations */
+@keyframes pola4dSweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes pola4dOrbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pola4dOrbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pola4dPathFlow {
+  0% {
+    stroke-dashoffset: 64;
+    opacity: 0.72;
+  }
+  45% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  85% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -64;
+    opacity: 0.72;
+  }
+}
+
+@keyframes pola4dNodePop {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+}
+
+.pola4d-wordmark-gradient {
+  background: linear-gradient(110deg, #FCD34D 0%, #F59E0B 34%, #34D399 68%, #FCD34D 100%);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pola4dSweep 6.5s ease-in-out infinite;
+}
+
+.pola4d-orbit-cw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pola4dOrbitSlow 22s linear infinite;
+}
+
+.pola4d-orbit-ccw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pola4dOrbitReverse 16s linear infinite;
+}
+
+.group:hover .pola4d-orbit-cw {
+  animation-duration: 7s;
+}
+
+.group:hover .pola4d-orbit-ccw {
+  animation-duration: 5s;
+}
+
+.pola4d-wave-path {
+  stroke-dasharray: 64;
+  animation: pola4dPathFlow 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.pola4d-node-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pola4dNodePop 3.2s ease-in-out infinite;
+}
+
+.pola4d-node-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pola4dNodePop 3.2s ease-in-out 0.6s infinite;
+}
+
+.pola4d-node-3 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pola4dNodePop 3.2s ease-in-out 1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

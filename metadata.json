@@ -1,0 +1,8 @@
+{
+  "name": "POLA-5D-BTC-XAU",
+  "description": "Bot scalping BTCUSDc berbasis EMA crossover dan RSI dengan target TP 100 poin, SL 25 poin, akun demo USC virtual, log transaksi otomatis, dan sinkronisasi MT5 Exness MQL5.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
